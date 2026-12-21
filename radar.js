@@ -26,6 +26,7 @@
   var MIN_BRUTA = { tradicional: 8, habitaciones: 11 }; // rentabilidad mínima que pide Jessica
   var CAPITAL_MIN = 30000;      // por debajo, Jessica recomienda pisos muy baratos o pueblos
   var TAM_MAX = 80;             // Jessica busca pisos de 60 a 80 m²
+  var TAM_MIN = 55;             // por debajo, el capital no llega para un piso que ella compraría
 
   var sel = { fin: 0.9, obj: "rentabilidad", ref: 12000, mod: "tradicional" };
   var calculado = false;
@@ -108,7 +109,7 @@
       var precio = m2 * z.precioM2;
       var ev = evalua(precio, m2, z.nombre);
       return Object.assign({}, z, ev, { m2: m2, precio: precio, pisos: Math.floor(capital / capitalNecesario(precio)) });
-    }).filter(function (z) { return z.m2 >= 35; });
+    }).filter(function (z) { return z.m2 >= TAM_MIN; });
 
     var medianaPrecio = M.zonas.map(function (z) { return z.precioM2; }).sort(function (a, b) { return a - b; })[Math.floor(M.zonas.length / 2)];
     var porY = function (x, y) { return y.bruta - x.bruta; };
@@ -122,7 +123,7 @@
     var top = zonas.slice(0, 3);
 
     if (!top.length) {
-      cont.innerHTML = '<div class="sin-resultado">Con este presupuesto no encuentro un tamaño de piso razonable en las zonas analizadas. Ajusta el capital o la reforma, o escríbeme y buscamos alternativas.</div>';
+      cont.innerHTML = '<div class="sin-resultado">Con este capital no llegas a un piso de ' + TAM_MIN + ' m² o más en mis zonas. Prueba con una reforma más ligera o más financiación, o escríbeme y buscamos alternativas.</div>';
     }
     var maxY = Math.max.apply(null, top.map(function (z) { return z.bruta; }).concat([1]));
     top.forEach(function (z, i) {
@@ -146,8 +147,8 @@
       $("r-precio").textContent = eur(ref.precio);
       $("r-inv").textContent = eur(ref.inversion);
       $("r-mejor").textContent = pct(bestY);
-      var c = ref.cash;
-      $("r-cash").textContent = (c >= 0 ? "+" : "−") + eur(Math.abs(c)) + "/mes";
+      var n = Math.max(1, ref.pisos), c = ref.cash * n;
+      $("r-cash").textContent = (c >= 0 ? "+" : "−") + eur(Math.abs(c)) + "/mes" + (n > 1 ? " (" + n + " pisos)" : "");
       $("r-cash").className = "n " + (c >= 0 ? "verde" : "neg");
     } else {
       ["r-precio", "r-inv", "r-mejor", "r-cash"].forEach(function (id) { $(id).textContent = "—"; });
