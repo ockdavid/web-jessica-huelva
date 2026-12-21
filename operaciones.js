@@ -37,7 +37,7 @@
       historia: "Compra de diciembre de 2026. Con una reforma de 7.000 € se saca una cuarta habitación del salón y el piso se prepara para alquilarlo por habitaciones.",
       leccion: "Ganar una habitación cambia los números: con cuatro habitaciones el alquiler llega a 1.300 € al mes y la rentabilidad bruta al {bruta}." }),
 
-    estimada({ id: "torres-2026", modo: "habitaciones", estado: "Preparando el alquiler",
+    estimada({ id: "torres-2026", modo: "habitaciones", estado: "Preparando el alquiler", foto: "torres-2026.webp",
       titulo: "Piso de 68.000 € con reforma para alquilar por habitaciones", zona: "Las Torres - Guadalupe",
       chips: ["Por habitaciones", "60 m²", "Reforma 15.000 €"],
       datos: [["Superficie", "60 m²"], ["Habitaciones", "3 + una sacada del salón"], ["Compra", "68.000 €"], ["Fecha", "Octubre 2026"]],
@@ -45,7 +45,7 @@
       historia: "Piso de precio de entrada muy bajo, comprado en octubre de 2026. La reforma, de 15.000 €, incluye sacar una cuarta habitación del salón para alquilarlo por habitaciones.",
       leccion: "Comprar barato deja margen para una reforma seria y aun así la rentabilidad bruta sube al {bruta}. La reforma se paga sola cuando añade una habitación." }),
 
-    estimada({ id: "fuentepina-2026", modo: "habitaciones", estado: "Preparando el alquiler",
+    estimada({ id: "fuentepina-2026", modo: "habitaciones", estado: "Preparando el alquiler", foto: "fuentepina-2026.webp",
       titulo: "Piso de 74 m² y 4 habitaciones para alquilar por habitaciones", zona: "Fuentepiña",
       chips: ["Por habitaciones", "74 m²", "Reforma 7.040 €"],
       datos: [["Superficie", "74 m²"], ["Habitaciones", "4 (una sacada del salón)"], ["Compra", "120.000 €"], ["Fecha", "Diciembre 2026"]],
@@ -53,7 +53,7 @@
       historia: "Compra de diciembre de 2026 en Fuentepiña. Con una reforma de algo más de 7.000 € se gana una cuarta habitación en el salón para alquilarlo por habitaciones.",
       leccion: "En una zona algo más cara la rentabilidad bruta queda en el {bruta}: el alquiler por habitaciones es lo que hace que los números salgan." }),
 
-    estimada({ id: "el-carmen-2026", modo: "tradicional", estado: "Alquilándose",
+    estimada({ id: "el-carmen-2026", modo: "tradicional", estado: "Alquilándose", foto: "el-carmen-2026.webp",
       titulo: "Piso de 76.000 € y 3 habitaciones para alquiler tradicional", zona: "El Carmen - Cardeñas",
       chips: ["Tradicional", "59 m²", "Reforma 2.100 €"],
       datos: [["Superficie", "59 m²"], ["Habitaciones", "3"], ["Planta", "4ª sin ascensor"], ["Fecha", "Noviembre 2026"]],
@@ -61,7 +61,7 @@
       historia: "Piso comprado en noviembre de 2026, en una cuarta planta sin ascensor. Con una reforma ligera queda listo para el alquiler tradicional.",
       leccion: "Una cuarta planta sin ascensor baja el precio de compra, pero no tanto el alquiler: por eso la rentabilidad bruta llega al {bruta}." }),
 
-    estimada({ id: "la-orden-2026", modo: "tradicional", estado: "Preparando el alquiler",
+    estimada({ id: "la-orden-2026", modo: "tradicional", estado: "Preparando el alquiler", foto: "la-orden-2026.webp",
       titulo: "Piso de 81 m² con ascensor para alquiler tradicional", zona: "La Orden",
       chips: ["Tradicional", "81 m²", "Ascensor"],
       datos: [["Superficie", "81 m²"], ["Habitaciones", "3"], ["Planta", "Con ascensor"], ["Fecha", "Diciembre 2026"]],
@@ -69,7 +69,7 @@
       historia: "Piso amplio con ascensor comprado en diciembre de 2026. Necesita poca reforma para alquilarlo de forma tradicional.",
       leccion: "Un piso más grande y con ascensor cuesta más y la rentabilidad bruta baja al {bruta}, pero es un activo fácil de alquilar y de revender." }),
 
-    estimada({ id: "nuevo-parque-2026", modo: "tradicional",
+    estimada({ id: "nuevo-parque-2026", modo: "tradicional", foto: "nuevo-parque-2026.webp",
       titulo: "Piso de 55 m² comprado ya alquilado", zona: "Nuevo Parque - Los Rosales",
       chips: ["Tradicional", "55 m²", "Ya alquilado"],
       datos: [["Superficie", "55 m²"], ["Habitaciones", "3"], ["Estado", "Alquilado"], ["Fecha", "Octubre 2026"]],
