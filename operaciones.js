@@ -29,7 +29,7 @@
   }
 
   var OPS = [
-    estimada({ id: "hispanidad-2026", modo: "habitaciones", estado: "Preparando el alquiler",
+    estimada({ id: "hispanidad-2026", modo: "habitaciones", estado: "Preparando el alquiler", foto: "hispanidad-2026.webp",
       titulo: "Piso de 68 m² con una cuarta habitación ganada al salón", zona: "La Hispanidad - Verdeluz",
       chips: ["Por habitaciones", "68 m²", "Reforma 7.000 €"],
       datos: [["Superficie", "68 m²"], ["Habitaciones", "4 (una sacada del salón)"], ["Compra", "94.000 €"], ["Fecha", "Diciembre 2026"]],
