@@ -21,7 +21,7 @@
   var PLAZO = 30;               // años
   var GASTOS_FIJOS = 200 + 150 + 360;      // IBI + seguro + comunidad (€/año)
   var GASTOS_VAR = 0.05 + 0.5 / 12 + 0.10; // mantenimiento + medio mes vacío al año + gestión del alquiler (% del alquiler)
-  var GASTOS_HAB = 3000;        // suministros y limpieza en alquiler por habitaciones (€/año)
+  var GASTOS_HAB = 1500;        // por habitaciones: luz ≈875 + agua ≈425 + internet 180 (€/año); la limpieza no se incluye
   var UPLIFT_HAB = 1.25;        // por habitaciones, si la zona no tiene dato propio
   var MIN_BRUTA = { tradicional: 8, habitaciones: 11 }; // rentabilidad mínima que pide Jessica
   var CAPITAL_MIN = 30000;      // por debajo, Jessica recomienda pisos muy baratos o pueblos

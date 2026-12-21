@@ -13,7 +13,70 @@
      tipo "flip": escenarios [{nombre, venta, reforma, gastosTotales, beneficio, irpf}].
      ===================================================================== */
 
+  /* Operaciones de finales de 2026: compra, reforma y alquiler son las cifras de Jessica;
+     impuestos, gastos y financiación se estiman con sus valores habituales (los mismos del radar). */
+  var EST = { notarias: 1300, comisiones: 3500, mobiliario: 4200, suministros: 1500,
+              fin: { pct: 0.9, interes: 0.0325, plazo: 30 } };
+  function estimada(o) {
+    var anual = o.rentaMes * 12;
+    var gastos = [["IBI y basuras", 200], ["Seguro", 150], ["Comunidad", 360],
+      ["Mantenimiento (5 % del alquiler)", Math.round(anual * 0.05)], ["Medio mes vacío al año", Math.round(o.rentaMes / 2)],
+      ["Gestión del alquiler (10 %)", Math.round(anual * 0.10)]];
+    if (o.modo === "habitaciones") gastos.push(["Luz, agua e internet", EST.suministros]);
+    return Object.assign({ tipo: "alquiler", itp: Math.round(o.compra * 0.07), notarias: EST.notarias,
+      reforma: o.obra + EST.mobiliario, gestion: EST.comisiones, brutaSobreVivienda: false,
+      fin: EST.fin, gastos: gastos, estimada: true }, o);
+  }
+
   var OPS = [
+    estimada({ id: "hispanidad-2026", modo: "habitaciones", estado: "Preparando el alquiler",
+      titulo: "Piso de 68 m² con una cuarta habitación ganada al salón", zona: "La Hispanidad - Verdeluz",
+      chips: ["Por habitaciones", "68 m²", "Reforma 7.000 €"],
+      datos: [["Superficie", "68 m²"], ["Habitaciones", "4 (una sacada del salón)"], ["Compra", "94.000 €"], ["Fecha", "Diciembre 2026"]],
+      compra: 94000, obra: 7000, rentaMes: 1300,
+      historia: "Compra de diciembre de 2026. Con una reforma de 7.000 € se saca una cuarta habitación del salón y el piso se prepara para alquilarlo por habitaciones.",
+      leccion: "Ganar una habitación cambia los números: con cuatro habitaciones el alquiler llega a 1.300 € al mes y la rentabilidad bruta al {bruta}." }),
+
+    estimada({ id: "torres-2026", modo: "habitaciones", estado: "Preparando el alquiler",
+      titulo: "Piso de 68.000 € con reforma para alquilar por habitaciones", zona: "Las Torres - Guadalupe",
+      chips: ["Por habitaciones", "60 m²", "Reforma 15.000 €"],
+      datos: [["Superficie", "60 m²"], ["Habitaciones", "3 + una sacada del salón"], ["Compra", "68.000 €"], ["Fecha", "Octubre 2026"]],
+      compra: 68000, obra: 15000, rentaMes: 1200,
+      historia: "Piso de precio de entrada muy bajo, comprado en octubre de 2026. La reforma, de 15.000 €, incluye sacar una cuarta habitación del salón para alquilarlo por habitaciones.",
+      leccion: "Comprar barato deja margen para una reforma seria y aun así la rentabilidad bruta sube al {bruta}. La reforma se paga sola cuando añade una habitación." }),
+
+    estimada({ id: "fuentepina-2026", modo: "habitaciones", estado: "Preparando el alquiler",
+      titulo: "Piso de 74 m² y 4 habitaciones para alquilar por habitaciones", zona: "Fuentepiña",
+      chips: ["Por habitaciones", "74 m²", "Reforma 7.040 €"],
+      datos: [["Superficie", "74 m²"], ["Habitaciones", "4 (una sacada del salón)"], ["Compra", "120.000 €"], ["Fecha", "Diciembre 2026"]],
+      compra: 120000, obra: 7040, rentaMes: 1300,
+      historia: "Compra de diciembre de 2026 en Fuentepiña. Con una reforma de algo más de 7.000 € se gana una cuarta habitación en el salón para alquilarlo por habitaciones.",
+      leccion: "En una zona algo más cara la rentabilidad bruta queda en el {bruta}: el alquiler por habitaciones es lo que hace que los números salgan." }),
+
+    estimada({ id: "el-carmen-2026", modo: "tradicional", estado: "Alquilándose",
+      titulo: "Piso de 76.000 € y 3 habitaciones para alquiler tradicional", zona: "El Carmen - Cardeñas",
+      chips: ["Tradicional", "59 m²", "Reforma 2.100 €"],
+      datos: [["Superficie", "59 m²"], ["Habitaciones", "3"], ["Planta", "4ª sin ascensor"], ["Fecha", "Noviembre 2026"]],
+      compra: 76000, obra: 2100, rentaMes: 750,
+      historia: "Piso comprado en noviembre de 2026, en una cuarta planta sin ascensor. Con una reforma ligera queda listo para el alquiler tradicional.",
+      leccion: "Una cuarta planta sin ascensor baja el precio de compra, pero no tanto el alquiler: por eso la rentabilidad bruta llega al {bruta}." }),
+
+    estimada({ id: "la-orden-2026", modo: "tradicional", estado: "Preparando el alquiler",
+      titulo: "Piso de 81 m² con ascensor para alquiler tradicional", zona: "La Orden",
+      chips: ["Tradicional", "81 m²", "Ascensor"],
+      datos: [["Superficie", "81 m²"], ["Habitaciones", "3"], ["Planta", "Con ascensor"], ["Fecha", "Diciembre 2026"]],
+      compra: 110000, obra: 2100, rentaMes: 800,
+      historia: "Piso amplio con ascensor comprado en diciembre de 2026. Necesita poca reforma para alquilarlo de forma tradicional.",
+      leccion: "Un piso más grande y con ascensor cuesta más y la rentabilidad bruta baja al {bruta}, pero es un activo fácil de alquilar y de revender." }),
+
+    estimada({ id: "nuevo-parque-2026", modo: "tradicional",
+      titulo: "Piso de 55 m² comprado ya alquilado", zona: "Nuevo Parque - Los Rosales",
+      chips: ["Tradicional", "55 m²", "Ya alquilado"],
+      datos: [["Superficie", "55 m²"], ["Habitaciones", "3"], ["Estado", "Alquilado"], ["Fecha", "Octubre 2026"]],
+      compra: 105000, obra: 2000, rentaMes: 700,
+      historia: "Piso de tres habitaciones en una zona humilde, comprado en octubre de 2026 con el inquilino dentro.",
+      leccion: "Comprar un piso ya alquilado da ingresos desde el primer día y evita buscar inquilino, a cambio de una rentabilidad bruta más baja ({bruta})." }),
+
     { id: "mateo-habitaciones", tipo: "alquiler", modo: "habitaciones", foto: "mateo-aleman.webp",
       titulo: "Piso de 87.000 € reformado para alquilar por habitaciones", zona: "La Hispanidad - Verdeluz",
       chips: ["Por habitaciones", "Hipoteca al 90 %", "Reforma 7.000 €"],
@@ -209,7 +272,7 @@
     var r = o.r;
     var t = fila("Precio de compra", eur(o.compra)) + fila("Impuesto ITP (7 %)", eur(o.itp)) + fila("Notaría, registro y gestiones", eur(o.notarias)) +
       fila("Reforma y mobiliario", eur(o.reforma)) + fila("Comisiones de intermediarios", eur(o.gestion)) + fila("Inversión total", eur(r.total), "total") +
-      fila("Hipoteca (" + Math.round(o.fin.pct * 100) + " %, " + o.fin.plazo + " años al " + (o.fin.interes * 100).toFixed(1).replace(".", ",") + " %)", eur(r.hipoteca)) +
+      fila("Hipoteca (" + Math.round(o.fin.pct * 100) + " %, " + o.fin.plazo + " años al " + String(+(o.fin.interes * 100).toFixed(2)).replace(".", ",") + " %)", eur(r.hipoteca)) +
       fila("Capital aportado", eur(r.aportado), "total") +
       fila("Alquiler estimado", eur(o.rentaMes) + "/mes", "total");
     if (o.rentaRango) t += sub("Rango estimado de alquiler", eur(o.rentaRango[0]) + " – " + eur(o.rentaRango[1]) + "/mes");
@@ -244,7 +307,8 @@
       nota = "Operación en curso: la venta y la reforma de los escenarios son estimaciones, no resultados cerrados.";
     } else {
       cuerpo = '<table class="tabla-op"><tbody>' + tablaAlquiler(o) + "</tbody></table>";
-      nota = "Alquiler estimado con criterio realista. La rentabilidad no incluye impuestos sobre el beneficio.";
+      nota = "Alquiler estimado con criterio realista. La rentabilidad no incluye impuestos sobre el beneficio." +
+        (o.estimada ? " Compra, reforma y alquiler son cifras reales; impuestos, mobiliario, comisiones, gastos e hipoteca se estiman con mis valores habituales." : "");
     }
     var lec = o.leccion.replace("{bruta}", o.tipo === "alquiler" ? pct(o.r.bruta) : "");
     return '<span class="op-zona">' + tipoTxt(o) + " · " + o.zona + (o.estado ? " · " + o.estado : "") + "</span>" +

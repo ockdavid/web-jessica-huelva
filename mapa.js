@@ -16,8 +16,8 @@
     { name: "Nuevo Parque - Los Rosales - Tráfico Pesado",  price: 1511, m: -2.7, t: -7.7,  a: null, max: "1.774 €/m² (jun 2026)", maxv: -14.8 },
     { name: "La Orden",                                     price: 1359, m: -0.7, t: 0.4,   a: 10.2, max: "1.384 €/m² (sep 2026)", maxv: -1.8 },
     { name: "El Carmen - Cardeñas",                         price: 1321, m: -2.8, t: null,  a: null, max: "1.359 €/m² (oct 2026)", maxv: -2.8 },
-    { name: "Tres Ventanas",                                price: 1720, m: null, t: null,  a: null, max: null, maxv: null,
-      nota: "Precio orientativo: media de las zonas vecinas, hasta tener el informe de idealista de esta zona." }
+    { name: "Tres Ventanas",                                price: 1666, m: null, t: null,  a: null, max: null, maxv: null,
+      nota: "Precio orientativo: es una zona que aún no he trabajado y uso los mismos datos que La Hispanidad - Verdeluz." }
   ];
   ZONES.sort(function (x, y) { return (y.price || 0) - (x.price || 0); });
 
