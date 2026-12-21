@@ -91,6 +91,7 @@
     var aviso = capital < CAPITAL_MIN ? '<div class="sin-resultado">Con menos de ' + eur(CAPITAL_MIN) +
       ' de capital te recomendaría buscar pisos muy baratos o en pueblos de la provincia. Escríbeme y lo vemos juntos.</div>' : "";
     $("resultados").style.display = "block";
+    $("multiple").hidden = true; $("multiple").innerHTML = "";
     calculado = true;
 
     if (P < 45000) {
@@ -147,13 +148,15 @@
       $("r-precio").textContent = eur(ref.precio);
       $("r-inv").textContent = eur(ref.inversion);
       $("r-mejor").textContent = pct(bestY);
-      var n = Math.max(1, ref.pisos), c = ref.cash * n;
-      $("r-cash").textContent = (c >= 0 ? "+" : "−") + eur(Math.abs(c)) + "/mes" + (n > 1 ? " (" + n + " pisos)" : "");
+      var c = ref.cash;
+      $("r-cash").textContent = (c >= 0 ? "+" : "−") + eur(Math.abs(c)) + "/mes";
       $("r-cash").className = "n " + (c >= 0 ? "verde" : "neg");
     } else {
       ["r-precio", "r-inv", "r-mejor", "r-cash"].forEach(function (id) { $(id).textContent = "—"; });
       $("r-precio").textContent = eur(P);
     }
+
+    compraMultiple(capital, top);
 
     /* ejemplos reales */
     var neg = function (a) { return a.precio * (1 - DESCUENTO); };
@@ -183,6 +186,46 @@
 
     enlaceWhatsApp(capital, P, top);
     if (scroll) $("resultados").scrollIntoView({ behavior: "smooth" });
+  }
+
+  /* Estrategia avanzada: repartir el capital en varios pisos de las mejores zonas */
+  function compraMultiple(capital, top) {
+    var box = $("multiple");
+    if (!top.length || top[0].pisos < 2) return;
+    var restante = capital, cartera = [];
+    for (var i = 0; cartera.length < 10; i++) {
+      var z = top[i % top.length];
+      if (capitalNecesario(z.precio) > restante) {
+        z = top.filter(function (t) { return capitalNecesario(t.precio) <= restante; })[0];
+        if (!z) break;
+      }
+      cartera.push(z);
+      restante -= capitalNecesario(z.precio);
+    }
+    if (cartera.length < 2) return;
+    var suma = function (k) { return cartera.reduce(function (a, z) { return a + z[k]; }, 0); };
+    var inv = suma("inversion"), alq = suma("rentaMes"), cash = suma("cash");
+    var hip = cartera.reduce(function (a, z) { return a + z.precio * sel.fin; }, 0);
+    var porZona = {};
+    cartera.forEach(function (z) { porZona[z.nombre] = (porZona[z.nombre] || 0) + 1; });
+    var reparto = Object.keys(porZona).map(function (n) {
+      return "<li><b>" + porZona[n] + (porZona[n] > 1 ? " pisos" : " piso") + "</b> en " + n + "</li>";
+    }).join("");
+    var txt = "Hola Jessica, he usado el radar de inversión. Tengo " + eur(capital) + " de capital y me interesa la compra múltiple: " +
+      cartera.length + " pisos (" + Object.keys(porZona).map(function (n) { return porZona[n] + " en " + n; }).join(", ") + "). ¿Lo estudiamos?";
+    box.innerHTML =
+      '<span class="multi-tag">Estrategia avanzada</span>' +
+      "<h3>Con tu capital puedes comprar <em>" + cartera.length + " pisos</em>, no solo uno</h3>" +
+      "<p>Repartir el capital en varios pisos de distintas zonas multiplica los ingresos y reparte el riesgo: si un piso se queda vacío, los demás siguen pagando.</p>" +
+      '<div class="multi-cifras">' +
+      "<div><small>Pisos</small><b>" + cartera.length + "</b></div>" +
+      "<div><small>Alquiler total</small><b>" + eur(alq) + "/mes</b></div>" +
+      "<div><small>Cash flow total</small><b>" + (cash >= 0 ? "+" : "−") + eur(Math.abs(cash)) + "/mes</b></div>" +
+      "<div><small>Rentabilidad bruta media</small><b>" + pct(alq * 12 / inv * 100) + "</b></div></div>" +
+      '<ul class="multi-reparto">' + reparto + "</ul>" +
+      '<p class="multi-nota">Inversión total ≈ ' + eur(inv) + (hip > 0 ? ", con unas hipotecas que suman ≈ " + eur(hip) + ". Cada compra necesita su financiación: lo estudiamos según tu perfil." : ".") + "</p>" +
+      '<a class="btn btn-light" target="_blank" rel="noopener" href="https://wa.me/34641178391?text=' + encodeURIComponent(txt) + '">Quiero estudiar una compra múltiple</a>';
+    box.hidden = false;
   }
 
   function enlaceWhatsApp(capital, P, top) {

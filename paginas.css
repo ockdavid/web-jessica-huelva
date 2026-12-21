@@ -228,3 +228,23 @@ input[type=range]:focus-visible { outline: 3px solid var(--fucsia); outline-offs
 .ficha small { overflow-wrap: normal; word-break: normal; letter-spacing: .05em; font-size: .62rem; }
 
 .barrio .info .cumple { color: #2f7a3d; font-weight: 600; }
+
+/* Radar: compra múltiple (estrategia avanzada) */
+.multiple { position: relative; overflow: hidden; margin: -12px 0 40px; padding: clamp(24px, 4vw, 36px); border-radius: 26px; color: #fff;
+  background: linear-gradient(140deg, #2a1626, #7a1250 55%, #a31c69); box-shadow: 0 30px 60px -30px rgba(122, 18, 80, .8); }
+.multiple[hidden] { display: none; }
+.multiple::after { content: ""; position: absolute; width: 260px; height: 260px; right: -80px; top: -90px; border-radius: 50%; background: rgba(230, 0, 126, .35); }
+.multiple > * { position: relative; z-index: 1; }
+.multi-tag { display: inline-block; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .16); font: 600 .72rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.multiple h3 { color: #fff; font-size: clamp(1.4rem, 3vw, 1.9rem); margin: 14px 0 10px; }
+.multiple h3 em { color: #ffc2e3; }
+.multiple p { color: rgba(255, 255, 255, .88); max-width: 62ch; margin: 0 0 20px; }
+.multi-cifras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+.multi-cifras div { background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .16); border-radius: 16px; padding: 14px 12px; text-align: center; }
+.multi-cifras small { display: block; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; opacity: .85; margin-bottom: 6px; }
+.multi-cifras b { font: 500 1.35rem/1.15 var(--serif); }
+.multi-reparto { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.multi-reparto li { padding: 8px 14px; border-radius: 999px; background: #fff; color: var(--ink); font-size: .9rem; }
+.multi-reparto b { color: var(--magenta); }
+.multiple .multi-nota { font-size: .82rem; opacity: .8; margin-bottom: 20px; }
+@media (max-width: 620px) { .multi-cifras { grid-template-columns: 1fr 1fr; } }
