@@ -157,17 +157,16 @@
       historia: "Piso pequeño de tres habitaciones en una zona de alta demanda, que con una reforma ligera queda listo para alquilar.",
       leccion: "Pagar más por una zona muy demandada baja algo la rentabilidad bruta ({bruta}), pero a cambio se gana seguridad: es el perfil de equilibrio entre rentabilidad y buen activo." },
 
-    { id: "cervantes-flip", tipo: "flip", estado: "En curso", foto: "cervantes.webp",
+    { id: "cervantes-flip", tipo: "flip", estado: "En curso", foto: "isla-cristina.webp",
       titulo: "Vivienda de 94 m² comprada por 55.000 € para reformar y vender", zona: "Isla Cristina (Huelva)",
       chips: ["94 m²", "Compra 55.000 €", "Reforma en proyecto"],
       datos: [["Superficie", "94 m²"], ["Localidad", "Isla Cristina"], ["Estado", "En curso"], ["Valor de referencia", "87.483 €"]],
       compra: 55000, itp: 1749.65, notarias: 1017.24, desocupacion: 6500, antiokupa: 1904.21, invertidoHoy: 68962.66,
       escenarios: [
         { nombre: "Vender sin reforma", venta: 120000, reforma: 1179.5, gastosTotales: 83276.28, beneficio: 36723.72, irpf: 14313.62 },
-        { nombre: "Dejarla para entrar a vivir", venta: 120000, reforma: 3133.8, gastosTotales: 88522.38, beneficio: 31477.62, irpf: 14310.17 },
         { nombre: "Reforma integral", venta: 150000, reforma: 24726.7, gastosTotales: 119756.96, beneficio: 30243.04, irpf: 20660.05 }
       ],
-      historia: "Vivienda de 94 m² en Isla Cristina, comprada por 55.000 € frente a un valor de referencia de 87.483 €. Se gestionó la desocupación y se protegió la vivienda con puerta y alarma antiokupa. La reforma está en proyecto: antes de decidirla se comparan tres escenarios de venta.",
+      historia: "Vivienda de 94 m² en Isla Cristina, comprada por 55.000 € frente a un valor de referencia de 87.483 €. Se gestionó la desocupación y se protegió la vivienda con puerta y alarma antiokupa. La reforma está en proyecto: antes de decidirla se comparan dos escenarios de venta.",
       leccion: "En un flip decide el escenario: reformar a fondo vende más caro, pero deja menos rentabilidad que vender casi como está. Mi criterio: que la rentabilidad neta después de impuestos supere el 25 %." }
   ];
 
@@ -287,7 +286,7 @@
     var t = fila("Precio de compra", eur(o.compra)) + fila("Impuesto ITP, notaría y registro", eur(o.itp + o.notarias)) +
       fila("Desocupación de la vivienda", eur(o.desocupacion)) + fila("Seguridad antiokupa (cerrajero, alarma y furgoneta)", eur(o.antiokupa)) +
       fila("Invertido hasta hoy (incluye gestiones y suministros)", eur(o.invertidoHoy), "total");
-    var esc = '<h4 class="esc-titulo">Tres escenarios de venta</h4><div class="esc">' + o.r.esc.map(function (e) {
+    var esc = '<h4 class="esc-titulo">Dos escenarios de venta</h4><div class="esc">' + o.r.esc.map(function (e) {
       return '<div class="esc-card"><b>' + e.nombre + "</b>" +
         "<dl><dt>Venta estimada</dt><dd>" + eur(e.venta) + "</dd>" +
         "<dt>Reforma</dt><dd>" + eur(e.reforma) + "</dd>" +
