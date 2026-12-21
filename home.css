@@ -91,7 +91,46 @@
 .cta-contact a:hover { border-color: #fff; }
 .cta-contact svg { width: 20px; height: 20px; color: #ffc2e3; }
 
+/* ---------- Oportunidades: off-market y por debajo de mercado ---------- */
+.deal { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 100% 0%, #5a1340 0%, var(--ink-bg) 55%); color: var(--on-dark); }
+.deal::after { content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%; right: -200px; bottom: -260px; background: rgba(230, 0, 126, .18); pointer-events: none; }
+.deal-grid { position: relative; z-index: 1; display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+.deal .eyebrow { color: #ffc2e3; }
+.deal h2 { color: #fff; margin: 18px 0 16px; }
+.deal h2 em { color: #ffc2e3; }
+.deal .lead { color: rgba(255, 255, 255, .86); margin-bottom: 30px; }
+.deal-visual { background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); border-radius: var(--r); padding: 22px 24px; display: grid; gap: 14px; margin-bottom: 18px; }
+.dv-row { display: grid; grid-template-columns: 9.5em 1fr; align-items: center; gap: 14px; font-size: .88rem; color: rgba(255, 255, 255, .8); position: relative; }
+.dv-bar { display: block; height: 14px; border-radius: 99px; background: rgba(255, 255, 255, .28); }
+.dv-mine span { color: #fff; font-weight: 600; }
+/* La barra rosa ocupa el 74 % y el hueco punteado que queda es el descuento; la etiqueta va debajo, sin tapar nada */
+.dv-mine { row-gap: 8px; }
+.dv-mine .dv-bar { position: relative; background: linear-gradient(90deg, var(--fucsia), #ff6fb5) 0 0 / 74% 100% no-repeat; }
+.dv-mine .dv-bar::after { content: ""; position: absolute; left: calc(74% + 4px); right: 0; top: 0; bottom: 0; border: 1.5px dashed rgba(255, 194, 227, .85); border-radius: 99px; }
+.dv-mine b { grid-column: 2; justify-self: end; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: #ffc2e3; }
+.dv-mine b::before { content: "↑ "; }
+
+/* Barra oscura bajo la portada: cinco puntos, el primero destacado */
+.band ul.band-5 { grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.band-hot a { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(255, 194, 227, .6); text-underline-offset: 4px; }
+.band-hot a:hover { text-decoration-color: #fff; }
+.deal-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.deal-cards li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; background: #fff; color: var(--ink); border-radius: var(--r); padding: 18px 20px; box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .6); }
+.deal-cards li:first-child { box-shadow: 0 0 0 2px var(--fucsia), 0 18px 40px -22px rgba(0, 0, 0, .6); }
+.deal-ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: #fbe3f0; color: var(--magenta); }
+.deal-ico svg { width: 22px; height: 22px; }
+.deal-cards h3 { font-size: 1.08rem; margin: 2px 0 4px; }
+.deal-cards p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+
+@media (max-width: 1000px) {
+  .band ul.band-5 { grid-template-columns: 1fr 1fr; }
+  .band-hot { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .band ul.band-5 { grid-template-columns: 1fr; }
+}
 @media (max-width: 1060px) {
+  .deal-grid { grid-template-columns: 1fr; }
   .yield-grid { grid-template-columns: 1fr; }
   .about-photo { position: static; }
 }
@@ -104,6 +143,8 @@
   .yc-note { grid-column: 1 / -1; padding: 2px 8px 4px; text-align: center; }
   .yc-note br { display: none; }
   .exp { grid-template-columns: 1fr; }
+  .dv-row { grid-template-columns: 1fr; gap: 6px; }
+  .dv-mine b { grid-column: auto; }
   .chat { padding: 20px; }
   .bubble { max-width: 100%; }
 }
