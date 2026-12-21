@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261025">
-<link rel="stylesheet" href="paginas.css?v=20261025">
+<link rel="stylesheet" href="styles.css?v=20261221">
+<link rel="stylesheet" href="paginas.css?v=20261221">
 </head>
 <body>
 
@@ -81,8 +81,8 @@
         <legend>2. ¿Vas a financiar con hipoteca?</legend>
         <div class="opciones" id="financiacion">
           <button type="button" data-fin="0">Al contado</button>
-          <button type="button" data-fin="0.7" class="activo">Sí, ~70 %</button>
           <button type="button" data-fin="0.8">Sí, ~80 %</button>
+          <button type="button" data-fin="0.9" class="activo">Sí, ~90 %</button>
         </div>
       </fieldset>
 
@@ -98,9 +98,9 @@
       <fieldset class="campo">
         <legend>4. Estado del piso que aceptarías <span class="hint">(afecta a la reforma estimada)</span></legend>
         <div class="opciones" id="reforma">
-          <button type="button" data-ref="5000">Listo / lavado de cara</button>
+          <button type="button" data-ref="2000">Listo / lavado de cara</button>
           <button type="button" data-ref="12000" class="activo">Reforma media</button>
-          <button type="button" data-ref="25000">Reforma integral</button>
+          <button type="button" data-ref="30000">Reforma integral</button>
         </div>
       </fieldset>
 
@@ -125,19 +125,19 @@
       </div>
 
       <div class="res-resumen">
-        <div class="celda"><div class="et">Precio de compra alcanzable</div><div class="n" id="r-precio">—</div></div>
+        <div class="celda"><div class="et">Precio del piso recomendado</div><div class="n" id="r-precio">—</div></div>
         <div class="celda"><div class="et">Inversión total estimada</div><div class="n" id="r-inv">—</div></div>
         <div class="celda"><div class="et">Mejor rentabilidad bruta</div><div class="n verde" id="r-mejor">—</div></div>
         <div class="celda"><div class="et">Cash flow mensual aprox.</div><div class="n" id="r-cash">—</div></div>
       </div>
 
       <h3 class="bloque-titulo">Las zonas que mejor encajan</h3>
-      <p class="bloque-sub">Ordenadas según tu objetivo, para un piso comprado al precio medio de cada zona.</p>
+      <p class="bloque-sub">Ordenadas según tu objetivo, para un piso típico de cada zona (hasta 80 m²) comprado a su precio medio.</p>
       <div class="barrios" id="lista-barrios"></div>
 
       <div id="bloque-ofertas">
         <h3 class="bloque-titulo">Ejemplos reales del mercado ahora mismo</h3>
-        <p class="bloque-sub">Anuncios publicados a principios de octubre de 2026 que entran en tu presupuesto, con la rentabilidad que tendrían.</p>
+        <p class="bloque-sub">Anuncios publicados a principios de octubre de 2026 que entran en tu presupuesto, con la rentabilidad que tendrían comprando con el descuento medio que negocio (2 %).</p>
         <div class="ofertas" id="lista-ofertas"></div>
         <p class="nota">Son ejemplos para entender el mercado: pueden haberse vendido o haber cambiado de precio. Si alguno te interesa, lo reviso contigo antes de dar ningún paso.</p>
       </div>
@@ -145,12 +145,13 @@
       <details class="supuestos">
         <summary>Cómo calculo estas cifras</summary>
         <ul>
-          <li>Gastos de compra: ITP de Andalucía (7 %) + notaría, registro y gestoría (≈ 1,8 %).</li>
-          <li>Precio de la zona: informe de idealista de septiembre 2026 en las zonas que lo tienen, y mediana de anuncios de octubre 2026 en el resto.</li>
-          <li>Alquiler: estimación orientativa de unos 10 €/m² al mes, algo mayor en Isla Chica, ajustada por tamaño y con un 8 % de margen conservador. En alquiler por habitaciones se estima un 25 % más en pisos de 60 m² o más.</li>
-          <li>Gastos anuales: IBI, seguro y comunidad (≈ 900 €), más un 13 % del alquiler en vacíos, impagos y mantenimiento. Por habitaciones, 3.000 € más al año de suministros y limpieza.</li>
-          <li>Hipoteca: 30 años al 3 % de interés. La rentabilidad neta descuenta los gastos y los intereses medios.</li>
-          <li>Rentabilidad bruta = alquiler anual ÷ inversión total (compra + gastos + reforma). Cash flow = alquiler − gastos − cuota de hipoteca.</li>
+          <li>Datos de mis operaciones en Huelva (noviembre 2026).</li>
+          <li>Gastos de compra: ITP de Andalucía (7 %), notaría, registro y gestoría (≈ 1.300 €), comisiones de intermediarios (≈ 3.500 €) y amueblado (≈ 4.200 €). Reforma: 2.000 € ligera, 12.000 € media y 30.000 € integral.</li>
+          <li>Precio de la zona: informes de idealista de octubre y noviembre de 2026 (Tres Ventanas, estimación orientativa).</li>
+          <li>Alquiler: lo que alquilo en cada zona un piso típico, ajustado al tamaño. Por habitaciones, el número de habitaciones y el precio por habitación que consigo en esa zona.</li>
+          <li>Gastos anuales: IBI, seguro y comunidad (≈ 710 €), más un 19 % del alquiler en mantenimiento, medio mes vacío al año y gestión. Por habitaciones, 3.000 € más al año de suministros y limpieza.</li>
+          <li>Hipoteca: 30 años al 3,25 % de interés. La rentabilidad neta descuenta los gastos y los intereses medios.</li>
+          <li>Rentabilidad bruta = alquiler anual ÷ inversión total (compra + gastos + reforma). Cash flow = alquiler − gastos − cuota de hipoteca. Mi mínimo: 8 % bruto en tradicional y 11 % por habitaciones.</li>
         </ul>
       </details>
 
@@ -205,8 +206,8 @@
   <svg aria-hidden="true"><use href="#i-wa"/></svg>
 </a>
 
-<script defer src="assets/mercado-huelva.js?v=20261025"></script>
-<script defer src="main.js?v=20261025"></script>
-<script defer src="radar.js?v=20261025"></script>
+<script defer src="assets/mercado-huelva.js?v=20261221"></script>
+<script defer src="main.js?v=20261221"></script>
+<script defer src="radar.js?v=20261221"></script>
 </body>
 </html>

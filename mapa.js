@@ -1,23 +1,22 @@
 (function () {
   "use strict";
 
-  /* Datos: idealista, informe de precios de venta de Huelva (septiembre 2026).
+  /* Datos: idealista, informes de precios de venta de Huelva (octubre-noviembre 2026), enviados por Jessica.
      Para actualizar, solo hay que editar este bloque. null = no disponible (n.d.)
      El nombre debe coincidir con el de assets/huelva-zonas.js */
   var CITY = { name: "Huelva (ciudad)", price: 1746, m: -0.5, t: -1.3, a: 8.6, max: "2.125 €/m² (abr 2008)" };
   var ZONES = [
-    { name: "Isla Chica",                                   price: 1761, m: 2.5,  t: 5.8,   a: 10.3, max: "1.761 €/m² (sep 2026)", maxv: 0 },
-    { name: "Las Torres - Guadalupe",                       price: 1682, m: 0.0,  t: -1.2,  a: 21.8, max: "1.727 €/m² (may 2026)", maxv: -2.6 },
-    { name: "Nuevo Parque - Los Rosales - Tráfico Pesado",  price: 1596, m: -2.6, t: -10.0, a: null, max: "1.774 €/m² (jun 2026)", maxv: -10.0 },
-    { name: "La Hispanidad - Verdeluz",                     price: 1495, m: -2.2, t: -4.2,  a: null, max: "1.615 €/m² (jul 2026)", maxv: -7.4 },
-    { name: "El Carmen - Cardeñas",                         price: 1451, m: null, t: null,  a: null, max: null, maxv: null,
-      nota: "Precio calculado con la mediana de 8 anuncios (octubre 2026): aún no tengo el informe de idealista de esta zona." },
-    { name: "La Orden",                                     price: 1384, m: 2.3,  t: 6.9,   a: 11.4, max: "1.384 €/m² (sep 2026)", maxv: 0 },
-    { name: "Las Colonias",                                 price: 1630, m: null, t: null,  a: null, max: null, maxv: null,
-      nota: "Precio orientativo: media de las zonas vecinas, hasta tener el informe de idealista de esta zona." },
+    { name: "Las Torres - Guadalupe",                       price: 1795, m: 6.7,  t: 5.6,   a: 29.7, max: "1.795 €/m² (oct 2026)", maxv: 0 },
+    { name: "Isla Chica",                                   price: 1720, m: -2.6, t: 0.1,   a: 8.0,  max: "1.765 €/m² (oct 2026)", maxv: -2.5 },
+    { name: "Fuentepiña",                                   price: 1667, m: null, t: 13.0,  a: null, max: "1.667 €/m² (jul 2026)", maxv: 0,
+      nota: "Últimos datos publicados por idealista: julio 2026." },
+    { name: "La Hispanidad - Verdeluz",                     price: 1666, m: 5.4,  t: 8.9,   a: 42.3, max: "1.666 €/m² (nov 2026)", maxv: 0 },
+    { name: "Las Colonias",                                 price: 1571, m: 3.2,  t: 10.5,  a: null, max: "1.576 €/m² (may 2011)", maxv: -0.3,
+      nota: "Últimos datos publicados por idealista: agosto 2026." },
+    { name: "Nuevo Parque - Los Rosales - Tráfico Pesado",  price: 1511, m: -2.7, t: -7.7,  a: null, max: "1.774 €/m² (jun 2026)", maxv: -14.8 },
+    { name: "La Orden",                                     price: 1359, m: -0.7, t: 0.4,   a: 10.2, max: "1.384 €/m² (sep 2026)", maxv: -1.8 },
+    { name: "El Carmen - Cardeñas",                         price: 1321, m: -2.8, t: null,  a: null, max: "1.359 €/m² (oct 2026)", maxv: -2.8 },
     { name: "Tres Ventanas",                                price: 1720, m: null, t: null,  a: null, max: null, maxv: null,
-      nota: "Precio orientativo: media de las zonas vecinas, hasta tener el informe de idealista de esta zona." },
-    { name: "Fuentepiña",                                   price: 1700, m: null, t: null,  a: null, max: null, maxv: null,
       nota: "Precio orientativo: media de las zonas vecinas, hasta tener el informe de idealista de esta zona." }
   ];
   ZONES.sort(function (x, y) { return (y.price || 0) - (x.price || 0); });

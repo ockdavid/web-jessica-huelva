@@ -226,3 +226,5 @@ input[type=range]:focus-visible { outline: 3px solid var(--fucsia); outline-offs
 }
 
 .ficha small { overflow-wrap: normal; word-break: normal; letter-spacing: .05em; font-size: .62rem; }
+
+.barrio .info .cumple { color: #2f7a3d; font-weight: 600; }
