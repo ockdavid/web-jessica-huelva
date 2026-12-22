@@ -45,14 +45,6 @@
       historia: "Piso de precio de entrada muy bajo, comprado en octubre de 2026. La reforma, de 15.000 €, incluye sacar una cuarta habitación del salón para alquilarlo por habitaciones.",
       leccion: "Comprar barato deja margen para una reforma seria y aun así la rentabilidad bruta sube al {bruta}. La reforma se paga sola cuando añade una habitación." }),
 
-    estimada({ id: "fuentepina-2026", modo: "habitaciones", estado: "Preparando el alquiler", foto: "fuentepina-2026.webp",
-      titulo: "Piso de 74 m² y 4 habitaciones para alquilar por habitaciones", zona: "Fuentepiña",
-      chips: ["Por habitaciones", "74 m²", "Reforma 7.040 €"],
-      datos: [["Superficie", "74 m²"], ["Habitaciones", "4 (una sacada del salón)"], ["Compra", "120.000 €"], ["Fecha", "Diciembre 2026"]],
-      compra: 120000, obra: 7040, rentaMes: 1300,
-      historia: "Compra de diciembre de 2026 en Fuentepiña. Con una reforma de algo más de 7.000 € se gana una cuarta habitación en el salón para alquilarlo por habitaciones.",
-      leccion: "En una zona algo más cara la rentabilidad bruta queda en el {bruta}: el alquiler por habitaciones es lo que hace que los números salgan." }),
-
     estimada({ id: "el-carmen-2026", modo: "tradicional", estado: "Alquilándose", foto: "el-carmen-2026.webp",
       titulo: "Piso de 76.000 € y 3 habitaciones para alquiler tradicional", zona: "El Carmen - Cardeñas",
       chips: ["Tradicional", "59 m²", "Reforma 2.100 €"],
