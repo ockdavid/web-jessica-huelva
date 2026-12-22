@@ -306,7 +306,7 @@
       '<h3 id="m-titulo">' + o.titulo + "</h3>" + '<p class="historia">' + o.historia + "</p>" + ficha + cuerpo +
       '<div class="lec"><b>Qué aprender de esta operación:</b> ' + lec + "</div>" +
       '<p class="nota" style="margin-top:14px">' + nota + " Por privacidad no se indica la dirección.</p>" +
-      '<div style="margin-top:20px"><a class="btn btn-primary" href="https://wa.me/34641178391?text=' +
+      '<div style="margin-top:20px"><a class="btn btn-primary" href="https://wa.me/34682459134?text=' +
       encodeURIComponent("Hola Jessica, he visto la operación \"" + o.titulo + "\" y me gustaría hablar contigo.") + '" target="_blank" rel="noopener">Quiero algo así</a></div>';
   }
 
